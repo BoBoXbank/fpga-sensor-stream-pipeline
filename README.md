@@ -2,7 +2,7 @@
 
 A hardware pipeline that processes a stream of 8-bit sensor samples: it buffers the input, drops out-of-range readings, computes a moving average, tracks the minimum and maximum, and raises a latched alarm when the average crosses a threshold. Every module has a self-checking testbench, and one script runs the full regression.
 
-Course assignment: *03603473 Digital Circuit Design with VHDL*, Computer Engineering and Informatics, Kasetsart University Sriracha Campus.
+Course assignment: *03603473 Digital Circuit Design with VHDL*, Computer Engineering and Informatics, Kasetsart University Sriracha Campus. Individual work.
 
 ---
 
