@@ -1,0 +1,12 @@
+# ModelSim / GTKWave output
+work/
+transcript
+*.wlf
+*.vcd
+simulation/*
+!simulation/transcript_all.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

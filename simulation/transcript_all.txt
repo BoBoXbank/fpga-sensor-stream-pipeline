@@ -1,0 +1,63 @@
+Streaming pipeline regression - ModelSim
+Date: 2026-11-26 18:29:41
+
+Testbench              Result
+------------------------------
+fifo_buffer_tb         PASS
+range_filter_tb        PASS
+moving_avg_tb          PASS
+minmax_tracker_tb      PASS
+threshold_alarm_tb     PASS
+output_packetizer_tb   PASS
+top_module_tb          PASS
+
+==================== fifo_buffer_tb ====================
+# PASS: rd_data=40
+# PASS: rd_data=60
+# PASS: rd_data=80
+# PASS: empty FIFO does not repeat old data
+# TEST PASSED
+==================== range_filter_tb ====================
+# PASS: in_data=5 -> out_valid=0, out_data=0
+# PASS: in_data=40 -> out_valid=1, out_data=40
+# PASS: in_data=250 -> out_valid=0, out_data=0
+# TEST PASSED
+==================== moving_avg_tb ====================
+# PASS: in_data=40 -> avg_data=40
+# PASS: in_data=60 -> avg_data=50
+# PASS: in_data=80 -> avg_data=60
+# PASS: in_data=100 -> avg_data=70
+# PASS: in_data=220 -> avg_data=115
+# TEST PASSED
+==================== minmax_tracker_tb ====================
+# PASS: in_data=40 -> min=40, max=40
+# PASS: in_data=60 -> min=40, max=60
+# PASS: in_data=80 -> min=40, max=80
+# PASS: in_data=100 -> min=40, max=100
+# PASS: in_data=220 -> min=40, max=220
+# TEST PASSED
+==================== threshold_alarm_tb ====================
+# PASS: avg=40 -> alarm=0, alarm_live=0
+# PASS: avg=50 -> alarm=0, alarm_live=0
+# PASS: avg=80 -> alarm=0, alarm_live=0
+# PASS: avg=120 -> alarm=0, alarm_live=0
+# PASS: avg=160 -> alarm=0, alarm_live=0
+# PASS: avg=190 -> alarm=0, alarm_live=0
+# PASS: avg=220 -> alarm latched
+# PASS: avg=180 -> alarm remains latched
+# PASS: clear -> alarm cleared
+# TEST PASSED
+==================== output_packetizer_tb ====================
+# PASS: packet avg=220 min=40 max=220 alarm=1
+# PASS: packet values held while out_valid=0
+# TEST PASSED
+==================== top_module_tb ====================
+# PASS: packet 1 avg=40 min=40 max=40 alarm=0
+# PASS: packet 2 avg=50 min=40 max=60 alarm=0
+# PASS: packet 3 avg=60 min=40 max=80 alarm=0
+# PASS: packet 4 avg=70 min=40 max=100 alarm=0
+# PASS: packet 5 avg=115 min=40 max=220 alarm=0
+# PASS: packet 6 avg=155 min=40 max=220 alarm=0
+# PASS: packet 7 avg=190 min=40 max=220 alarm=0
+# PASS: packet 8 avg=220 min=40 max=220 alarm=1
+# TEST PASSED
